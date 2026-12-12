@@ -4,9 +4,9 @@ Boolean isTermIntegerPolynomial(Node termNode, Node indeterminateTermNode) {
   Boolean termIntegerMonomial = isTermIntegerMonomial(termNode, indeterminateTermNode);
   Boolean termCompoudIntegerPolynomial = isTermCompoudIntegerPolynomial(termNode, indeterminateTermNode);
 
-  Boolean termPositiveIntegerPolynomial = (termIntegerMonomial || termCompoudIntegerPolynomial);
+  Boolean termIntegerPolynomial = (termIntegerMonomial || termCompoudIntegerPolynomial);
 
-  return termPositiveIntegerPolynomial;
+  return termIntegerPolynomial;
 }
 
 Boolean isTermCompoudIntegerPolynomial(Node termNode, Node indeterminateTermNode) {
@@ -115,7 +115,7 @@ Boolean isTermIndeterminateOrExponential(Node termNode, Node indeterminateTermNo
   return termIndeterminateOrExponential;
 }
 
-export Boolean isArgumentTermDecimalNaturalNumber(Node argumentNode, Node indeterminateTermNode) {
+Boolean isArgumentTermDecimalNaturalNumber(Node argumentNode, Node indeterminateTermNode) {
   Node termNode = nodeQuery(argumentNode, "/argument/term!");
 
   Boolean argumentTermDecimalNaturalNumber = 
@@ -187,7 +187,7 @@ Boolean isArgumentTermPositiveCompound(Node argumentNode, Node indeterminateTerm
   return isArgumentTermPositiveCompound;
 }
 
-Boolean isArgumentTermIntegerPolynomial(Node argumentNode, Node indeterminateTermNode) {
+export Boolean isArgumentTermIntegerPolynomial(Node argumentNode, Node indeterminateTermNode) {
   Node termNode = nodeQuery(argumentNode, "/argument/term!");
 
   Boolean argumentTermIntegerPolynomial = 
@@ -307,7 +307,7 @@ Boolean isPlusOrMinus(Node node, Node indeterminateTermNode) {
   return plusOrMinus;
 }
 
-Boolean isNoWhitespace(Node node, Node indeterminateTermNode) {
+export Boolean isNoWhitespace(Node node, Node indeterminateTermNode) {
   { Boolean terminal } = node;
 
   Boolean noWhitespace = 
